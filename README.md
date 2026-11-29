@@ -11,14 +11,8 @@ at **39 fps** end to end on one RTX 4070 Ti SUPER. [Project page][page] · [Pape
 
 ## Updates
 
-- **2026-11-25: faster world reconstruction and frame-rate handling** ([#2](https://github.com/noahcao/FAB/pull/2)).
-  - `fab-world` takes a fast path without SLAM on static cameras (4.5–5.8× faster end to end, and long clips no longer
-    run out of GPU memory), and runs 1.6–2× faster on moving cameras. `--profile paper` runs the paper's pipeline.
-  - `--fps auto` reads the video's frame rate, and body smoothing is defined in seconds, so low-frame-rate videos are
-    no longer over-smoothed (MOYO: −40 % MPJPE). Results on 30 fps videos are unchanged.
-  - New options, off by default: `--track oc`, `--init_box`, `--motion learned` (FAB-M), `--refine physics` and
-    `--det_size` ([world](docs/world.md)).
-  - The weights add `shared/world_motion.pt` (for `--motion learned`); re-run `hf download` to get it.
+- **2026-11-25: faster `fab-world`** (4.5–5.8× on static cameras, 1.6–2× on moving ones), frame-rate-aware smoothing
+  and new opt-in options ([#2](https://github.com/noahcao/FAB/pull/2)).
 - **2026-11-20: SMPL input for `fab-retarget`.** It retargets SMPL motion files from any source (SMPL, SMPL-H / AMASS)
   to the G1 without images or FAB weights ([SMPL files](docs/retarget.md#smpl-files)).
 - **2026-11-20: multi-view fusion.** `fab-multiview` fuses several synchronised, calibrated cameras into one world
