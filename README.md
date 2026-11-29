@@ -9,6 +9,16 @@ at **39 fps** end to end on one RTX 4070 Ti SUPER. [Project page][page] · [Pape
 
 **Hands:** see the companion model FAH ([project page](https://www.jinkuncao.com/FAH/) · [code](https://github.com/noahcao/FAH)).
 
+## Updates
+
+- **2026-11-25: faster `fab-world`** (4.5–5.8× on static cameras, 1.6–2× on moving ones), frame-rate-aware smoothing
+  and new opt-in options ([#2](https://github.com/noahcao/FAB/pull/2)).
+- **2026-11-20: SMPL input for `fab-retarget`.** It retargets SMPL motion files from any source (SMPL, SMPL-H / AMASS)
+  to the G1 without images or FAB weights ([SMPL files](docs/retarget.md#smpl-files)).
+- **2026-11-20: multi-view fusion.** `fab-multiview` fuses several synchronised, calibrated cameras into one world
+  body, with optional world-space tracker input ([multi-view](docs/multiview.md)).
+- **2026-11-19:** initial release.
+
 ## Install
 
 Python 3.10+ and PyTorch 2.4+.
